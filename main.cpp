@@ -1,4 +1,5 @@
 #include <iostream>
+#include "skyrim.h"
 
 using namespace std;
 
