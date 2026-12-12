@@ -4,28 +4,29 @@
 using namespace std;
 
 int main() {
-    Game g;
-    initIngredients(g);
-    showIngredients(g.ingredients);
+    adrPotion potions = NULL;
+    showPotions(potions);                       // daftar kosong
 
-    findIngredient(g.ingredients, 2)->firstEffect->discovered = true;
-    cout << endl;
-    showIngredients(g.ingredients);
+    string e1[] = {"Restore Health"};
+    string e2[] = {"Restore Health", "Fortify Health"};
+    insertPotion(potions, createPotion(1, e1, 1));
+    insertPotion(potions, createPotion(2, e2, 2));
+    insertPotion(potions, createPotion(3, e1, 1));
+    showPotions(potions);
 
-    tambahStok(g.ingredients, 2, 2);
-    cout << "\nQty Wheat sekarang: " << findIngredient(g.ingredients, 2)->qty << endl;
-    cout << "Cari id 99: ";
-    if (findIngredient(g.ingredients, 99) == NULL) {
-        cout << "tidak ada" << endl;
-    } else {
-        cout << "ada" << endl;
-    }
+    adrPotion f = findPotion(potions, 2);
+    cout << "Cari #2 : " << (f != NULL ? f->nama : "tidak ada") << endl;
+    f = findPotion(potions, 99);
+    cout << "Cari #99: " << (f != NULL ? f->nama : "tidak ada") << endl;
 
-    deleteIngredient(g.ingredients, 1);
-    deleteIngredient(g.ingredients, 6);
-    deleteIngredient(g.ingredients, 99);
-    cout << endl;
-    showIngredients(g.ingredients);
+    deletePotion(potions, 2);                   // node tengah
+    showPotions(potions);
+    deletePotion(potions, 1);                   // node pertama
+    showPotions(potions);
+    deletePotion(potions, 3);                   // node terakhir sekaligus satu-satunya
+    showPotions(potions);
+    deletePotion(potions, 3);                   // daftar kosong, tidak boleh crash
+    showPotions(potions); 
 
     return 0;
 }

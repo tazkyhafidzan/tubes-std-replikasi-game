@@ -3,7 +3,7 @@
 
 using namespace std;
 
-// ===== MLL bahan dan efek =====
+// ==================== MLL bahan dan efek ====================
 adrEffect createEffect(string nama) {
     adrEffect effect = new Effect;
     effect->nama = nama;
@@ -22,6 +22,7 @@ adrIngredient createIngredient(int id, string nama, int qty) {
     return ingredient;
 }
 
+// ===== Insert Last =====
 void insertEffect(adrIngredient ingredient, adrEffect effect) {
     int jumlah = 0;
     adrEffect last = NULL;
@@ -43,6 +44,7 @@ void insertEffect(adrIngredient ingredient, adrEffect effect) {
     } 
 }
 
+// ===== Insert Last =====
 void insertIngredient(adrIngredient& head, adrIngredient baru) {
     baru->next = NULL;
     if (head == NULL) {
@@ -154,4 +156,86 @@ void initIngredients(Game& g) {
                 "Damage Stamina", "Fortify Health", "Fortify Carry Weight", "Damage Stamina Regen");
     tambahBahan(g, 6, "Purple Mountain Flower", 2,
                 "Restore Stamina", "Fortify Sneak", "Lingering Damage Magicka", "Resist Frost");
+}
+
+// ==================== SLL potion ====================
+adrPotion createPotion(int id, string efek[], int jumlah) {
+    adrPotion potion = new Potion;
+    potion->id = id;
+    potion->nama = "";
+    potion->effectCount = 0;
+
+    for (int i = 0; i < jumlah && i < MAX_EFFECT; i++) {
+        potion->effects[i] = efek[i];
+        potion->effectCount++;
+        if (i > 0) {
+            potion->nama += " + ";
+        }
+        potion->nama += efek[i];
+    }
+
+    potion->next = NULL;
+    return potion;
+}
+
+// ===== Insert Last =====
+void insertPotion(adrPotion& head, adrPotion baru) {
+    baru->next = NULL;
+    if (head == NULL) {
+        head = baru;
+        return;
+    }
+
+    adrPotion potion = head;
+    while (potion->next != NULL) {
+        potion = potion->next;
+    }
+
+    potion->next = baru;
+}
+
+adrPotion findPotion(adrPotion head, int id) {
+    adrPotion potion = head;
+    while (potion != NULL && potion->id != id) {
+        potion = potion->next;
+    }
+
+    return potion;
+}
+
+void deletePotion(adrPotion& head, int id) {
+    adrPotion prev = NULL, P = head;
+    while (P != NULL && P->id != id) {
+        prev = P;
+        P = P->next;
+    }
+    
+    if (P == NULL) {
+        return;
+    }
+    
+    if (prev == NULL) {
+        head = P->next;
+    } else {
+        prev->next = P->next;
+    }
+
+    delete P;
+}
+
+void showPotions(adrPotion head) {
+    int jumlah = 0;
+    for (adrPotion P = head; P != NULL; P = P->next) {
+        jumlah++;
+    }
+
+    cout << "----- DAFTAR POTION (" << jumlah << ") -----" << endl;
+    if (jumlah == 0) {
+        cout << "Belum ada potion." << endl;
+        return;
+    }
+
+    for (adrPotion P = head; P != NULL; P = P->next) {
+        cout << "#" << P->id << " " << P->nama << endl;
+    }
 }
