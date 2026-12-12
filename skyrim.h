@@ -68,6 +68,7 @@ adrIngredient findIngredient(adrIngredient head, int id);
 void deleteIngredient(adrIngredient& head, int id);
 void showIngredients(adrIngredient head);
 bool tambahStok(adrIngredient head, int id, int jumlah);
+void tambahBahan(Game& g, int id, string nama, int qty, string e1, string e2, string e3, string e4);
 void initIngredients(Game& g);
 
 // ===== SLL: potion =====
