@@ -336,3 +336,93 @@ bool brewPotion(Game& g, int idA, int idB) {
 // =================================================================================================
 
 
+// ==================== Tree Lokasi ====================
+adrLocNode createLoc(int id, string nama, int tipe, bool hasLab) {
+    adrLocNode n = new LocNode;
+    n->id = id;
+    n->nama = nama;
+    n->tipe = tipe;
+    n->hasAlchemyLab = hasLab;
+    n->firstChild = NULL;
+    n->nextSibling = NULL;
+    n->parent = NULL;
+    return n;
+}
+
+void insertChild(adrLocNode parent, adrLocNode child) {
+    child->parent = parent;
+    child->nextSibling = NULL;
+    if (parent->firstChild == NULL) {
+        parent->firstChild = child;
+    } else {
+        adrLocNode p = parent->firstChild;
+        while (p->nextSibling != NULL) p = p->nextSibling;
+        p->nextSibling = child;
+    }
+}
+
+adrLocNode searchLoc(adrLocNode root, string nama) {
+    if (root == NULL) {
+        return NULL;
+    }
+
+    if (root->nama == nama) {
+        return root;
+    }
+
+    for (adrLocNode c = root->firstChild; c != NULL; c = c->nextSibling) {
+        adrLocNode hasil = searchLoc(c, nama);
+        if (hasil != NULL) {
+            return hasil;
+        }
+    }
+
+    return NULL;
+}
+
+void showTree(adrLocNode node, int depth) {
+    if (node == NULL) {
+        return;
+    }
+    
+    for (int i = 0; i < depth; i++) {
+        cout << "  ";
+    }
+    
+    cout << node->nama;
+    if (node->tipe == TIPE_TEMPAT && node->hasAlchemyLab) {
+        cout << " [Alchemy Lab]";
+    }
+
+    cout << endl;
+
+    for (adrLocNode c = node->firstChild; c != NULL; c = c->nextSibling) {
+        showTree(c, depth + 1);
+    }
+}
+
+void initWorld(Game& g) {
+    g.root = createLoc(0, "Skyrim", TIPE_ROOT, false);
+
+    adrLocNode whiterun   = createLoc(1, "Whiterun", TIPE_KOTA, false);
+    adrLocNode solitude   = createLoc(2, "Solitude", TIPE_KOTA, false);
+    adrLocNode riften     = createLoc(3, "Riften", TIPE_KOTA, false);
+
+    insertChild(g.root, whiterun);
+    insertChild(g.root, solitude);
+    insertChild(g.root, riften);
+
+    insertChild(whiterun, createLoc(11, "Arcadia's Cauldron", TIPE_TEMPAT, true));
+    insertChild(whiterun, createLoc(12, "The Bannered Mare", TIPE_TEMPAT, false));
+    insertChild(whiterun, createLoc(13, "Warmaiden's", TIPE_TEMPAT, false));
+
+    insertChild(solitude, createLoc(21, "Angeline's Aromatics", TIPE_TEMPAT, true));
+    insertChild(solitude, createLoc(22, "The Winking Skeever", TIPE_TEMPAT, false));
+    insertChild(solitude, createLoc(23, "Solitude Blacksmith", TIPE_TEMPAT, false));
+
+    insertChild(riften, createLoc(31, "Elgrim's Elixirs", TIPE_TEMPAT, true));
+    insertChild(riften, createLoc(32, "The Bee and Barb", TIPE_TEMPAT, false));
+    insertChild(riften, createLoc(33, "The Ragged Flagon", TIPE_TEMPAT, false));
+
+    g.current = g.root;
+}
