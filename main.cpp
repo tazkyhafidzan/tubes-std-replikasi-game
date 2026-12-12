@@ -4,29 +4,30 @@
 using namespace std;
 
 int main() {
-    adrPotion potions = NULL;
-    showPotions(potions);                       // daftar kosong
+    Game g;
+    g.root = NULL; g.current = NULL; g.potions = NULL;
+    g.nextPotionId = 1; g.brewDone = false;
+    initIngredients(g);
 
-    string e1[] = {"Restore Health"};
-    string e2[] = {"Restore Health", "Fortify Health"};
-    insertPotion(potions, createPotion(1, e1, 1));
-    insertPotion(potions, createPotion(2, e2, 2));
-    insertPotion(potions, createPotion(3, e1, 1));
-    showPotions(potions);
+    cout << "[1] Wheat + Blisterwort" << endl;
+    brewPotion(g, 2, 3);
+    cout << endl << "[2] Blue Mountain Flower + Wheat" << endl;
+    brewPotion(g, 1, 2);
+    cout << endl << "[3] Wheat + Blue Butterfly Wing" << endl;
+    brewPotion(g, 2, 4);
+    cout << endl << "[4] Bahan sama" << endl;
+    brewPotion(g, 2, 2);
+    cout << endl << "[5] Id tidak ada" << endl;
+    brewPotion(g, 2, 99);
+    cout << endl << "[6] Wheat + Purple Mountain Flower" << endl;
+    brewPotion(g, 2, 6);
+    cout << endl << "[7] Wheat lagi (stok habis)" << endl;
+    brewPotion(g, 2, 6);
 
-    adrPotion f = findPotion(potions, 2);
-    cout << "Cari #2 : " << (f != NULL ? f->nama : "tidak ada") << endl;
-    f = findPotion(potions, 99);
-    cout << "Cari #99: " << (f != NULL ? f->nama : "tidak ada") << endl;
-
-    deletePotion(potions, 2);                   // node tengah
-    showPotions(potions);
-    deletePotion(potions, 1);                   // node pertama
-    showPotions(potions);
-    deletePotion(potions, 3);                   // node terakhir sekaligus satu-satunya
-    showPotions(potions);
-    deletePotion(potions, 3);                   // daftar kosong, tidak boleh crash
-    showPotions(potions); 
+    cout << endl;
+    showPotions(g.potions);
+    cout << endl;
+    showIngredients(g.ingredients);
 
     return 0;
 }

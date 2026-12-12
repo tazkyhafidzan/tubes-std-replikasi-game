@@ -79,6 +79,7 @@ bool tambahStok(adrIngredient head, int id, int jumlah) {
     return true;
 }
 
+// ==== Delete After =====
 void deleteIngredient(adrIngredient& head, int id) {
     adrIngredient prev = NULL, P = head;
     
@@ -157,6 +158,8 @@ void initIngredients(Game& g) {
     tambahBahan(g, 6, "Purple Mountain Flower", 2,
                 "Restore Stamina", "Fortify Sneak", "Lingering Damage Magicka", "Resist Frost");
 }
+// =================================================================================================
+
 
 // ==================== SLL potion ====================
 adrPotion createPotion(int id, string efek[], int jumlah) {
@@ -169,7 +172,7 @@ adrPotion createPotion(int id, string efek[], int jumlah) {
         potion->effects[i] = efek[i];
         potion->effectCount++;
         if (i > 0) {
-            potion->nama += " + ";
+            potion->nama += " & ";
         }
         potion->nama += efek[i];
     }
@@ -203,6 +206,7 @@ adrPotion findPotion(adrPotion head, int id) {
     return potion;
 }
 
+// ===== Delete After =====
 void deletePotion(adrPotion& head, int id) {
     adrPotion prev = NULL, P = head;
     while (P != NULL && P->id != id) {
@@ -236,6 +240,99 @@ void showPotions(adrPotion head) {
     }
 
     for (adrPotion P = head; P != NULL; P = P->next) {
-        cout << "#" << P->id << " " << P->nama << endl;
+        cout << "#" << P->id << " Potion of " << P->nama << endl;
     }
 }
+// =================================================================================================
+
+
+// ==================== Subprogram Alchemy Lab ====================
+int findSharedEffects(adrIngredient a, adrIngredient b, string hasil[]) {
+    int n = 0;
+    for (adrEffect effectA = a->firstEffect; effectA != NULL; effectA = effectA->next) {
+        for (adrEffect effectB = b->firstEffect; effectB != NULL; effectB = effectB->next) {
+            if (effectA->nama == effectB->nama && n < MAX_EFFECT) {
+                hasil[n] = effectA->nama;
+                n++;
+                break;
+            }
+        }
+    }
+
+    return n;
+}
+
+void discoverEffect(adrIngredient ingredient, string namaEfek) {
+    for (adrEffect effect = ingredient->firstEffect; effect != NULL; effect = effect->next) {
+        if (effect->nama == namaEfek) {
+            effect->discovered = true;
+            return;
+        }
+    }
+}
+
+bool brewPotion(Game& g, int idA, int idB) {
+    if (idA == idB) {
+        cout << "Pilih dua bahan yang berbeda." << endl;
+        return false;
+    }
+
+    adrIngredient a = findIngredient(g.ingredients, idA);
+    adrIngredient b = findIngredient(g.ingredients, idB);
+    if (a == NULL || b == NULL) {
+        cout << "Bahan tidak ditemukan." << endl;
+        return false;
+    }
+
+    if (a->qty < 1 || b->qty < 1) {
+        cout << "Stok bahan habis." << endl;
+        return false;
+    }
+
+    string hasil[MAX_EFFECT];
+    int n = findSharedEffects(a, b, hasil);
+    if (n == 0) {
+        cout << "----- RACIK GAGAL -----" << endl;
+        cout << a->nama << " + " << b->nama << " tidak punya efek yang sama." << endl;
+        cout << "Stok tidak berkurang." << endl;
+        return false;
+    }
+
+    int qtyA = a->qty, qtyB = b->qty;
+    a->qty = a->qty - 1;
+    b->qty = b->qty - 1;
+
+    adrPotion potion = createPotion(g.nextPotionId, hasil, n);
+    g.nextPotionId++;
+    insertPotion(g.potions, potion);
+
+    for (int i = 0; i < n; i++) {
+        discoverEffect(a, hasil[i]);
+        discoverEffect(b, hasil[i]);
+    }
+
+    cout << "----- RACIK BERHASIL -----" << endl;
+    cout << "Bahan       : " << a->nama << " + " << b->nama << endl;
+    cout << "Efek sama   : ";
+    for (int i = 0; i < n; i++) {
+        cout << hasil[i];
+        if (i < n - 1) {
+            cout << ", ";
+        }
+    }
+
+    cout << endl;
+
+    cout << "Potion baru : #" << potion->id << " Potion of " << potion->nama << endl;
+    cout << "Stok        : " << a->nama << " " << qtyA << " -> " << a->qty << " | " << b->nama << " " << qtyB << " -> " << b->qty << endl;
+
+    if (!g.brewDone) {
+        g.brewDone = true;
+        cout << "Racik Potion selesai!" << endl;
+    }
+
+    return true;
+}
+// =================================================================================================
+
+
