@@ -522,12 +522,12 @@ bool canBrewHere(const Game& g) {
 bool usePotion(Game& g, int idPotion) {
     adrPotion potion = findPotion(g.potions, idPotion);
     if (potion == NULL) {
-        cout << "Potion dengan id " << idPotion << " tidak ditemukan." << endl;
+        cout << "\nPotion dengan id " << idPotion << " tidak ditemukan." << endl;
         return false;
     }
     string nama = potion->nama;
     deletePotion(g.potions, idPotion);
-    cout << "Kamu memakai potion #" << idPotion << " (" << nama << ")." << endl;
+    cout << "\nKamu memakai potion #" << idPotion << " (" << nama << ")." << endl;
     cout << "Potion dihapus dari daftar." << endl;
     return true;
 }
