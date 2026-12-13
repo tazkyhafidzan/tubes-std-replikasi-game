@@ -426,3 +426,91 @@ void initWorld(Game& g) {
 
     g.current = g.root;
 }
+// =================================================================================================
+
+
+// ==================== Subprogram Navigasi ====================
+adrLocNode getChildAt(adrLocNode parent, int urutan) {
+    adrLocNode c = parent->firstChild;
+    int i = 1;
+    while (c != NULL && i < urutan) {
+        c = c->nextSibling;
+        i++;
+    }
+
+    if (urutan < 1) {
+        return NULL;
+    }
+
+    return c;
+}
+
+bool travelTo(Game& g, string nama) {
+    for (adrLocNode c = g.current->firstChild; c != NULL; c = c->nextSibling) {
+        if (c->nama == nama) {
+            g.current = c;
+            return true;
+        }
+    }
+
+    return false;
+}
+
+bool goBack(Game& g) {
+    if (g.current->parent == NULL) {
+        return false;
+    }
+
+    g.current = g.current->parent;
+    return true;
+}
+
+void showCurrentOptions(const Game& g) {
+    cout << "----- JELAJAH : " << g.current->nama << " -----" << endl;
+    if (g.current->firstChild == NULL) {
+        cout << "Tidak ada tempat lagi di sini." << endl;
+        return;
+    }
+
+    int i = 1;
+    for (adrLocNode c = g.current->firstChild; c != NULL; c = c->nextSibling) {
+        cout << i << ". " << c->nama << endl;
+        i++;
+    }
+
+    cout << "0. Kembali" << endl;
+}
+
+string pathLoc(adrLocNode node) {
+    if (node->parent == NULL) {
+        return node->nama;
+    }
+
+    if (node->parent->parent == NULL) {
+        return node->nama;
+    }
+
+    return pathLoc(node->parent) + " > " + node->nama;
+}
+
+int findAllAlchemyLabs(adrLocNode node, int mulai) {
+    if (node == NULL) {
+        return 0;
+    }
+
+    int jumlah = 0;
+    if (node->tipe == TIPE_TEMPAT && node->hasAlchemyLab) {
+        jumlah++;
+        cout << mulai << ". " << pathLoc(node) << endl;
+    }
+
+    for (adrLocNode c = node->firstChild; c != NULL; c = c->nextSibling) {
+        jumlah += findAllAlchemyLabs(c, mulai + jumlah);
+    }
+    
+    return jumlah;
+}
+
+bool canBrewHere(const Game& g) {
+    return g.current != NULL && g.current->hasAlchemyLab;
+}

@@ -90,7 +90,7 @@ adrLocNode getChildAt(adrLocNode parent, int urutan);
 bool travelTo(Game& g, string nama);
 bool goBack(Game& g);
 void showCurrentOptions(const Game& g);
-int findAllAlchemyLabs(adrLocNode node, string jalur);
+int findAllAlchemyLabs(adrLocNode node, int mulai);
 string pathLoc(adrLocNode node);
 
 // ===== Subprogram Alchemy =====
@@ -102,5 +102,7 @@ bool usePotion(Game& g, int idPotion);
 
 // ===== Inisialisasi =====
 void initGame(Game& g);
+int bacaAngka();
+
 
 #endif

@@ -6,23 +6,33 @@ using namespace std;
 int main() {
     Game g;
     initWorld(g);
-    showTree(g.root, 0);
 
-    cout << endl;
-    adrLocNode x = searchLoc(g.root, "Arcadia's Cauldron");
-    if (x != NULL) cout << "Ketemu: " << x->nama << " (induk: " << x->parent->nama
-                        << ", lab: " << (x->hasAlchemyLab ? "ya" : "tidak") << ")" << endl;
+    showCurrentOptions(g);                               // di root: daftar kota
+    cout << "Anak ke-3 root: " << getChildAt(g.root, 3)->nama << endl;
+    cout << "Anak ke-9 root: " << (getChildAt(g.root, 9) == NULL ? "tidak ada" : "ada") << endl;
 
-    x = searchLoc(g.root, "Riften");
-    if (x != NULL) cout << "Ketemu: " << x->nama << " (induk: " << x->parent->nama << ")" << endl;
+    cout << endl << "travelTo Whiterun: " << (travelTo(g, "Whiterun") ? "berhasil" : "gagal") << endl;
+    showCurrentOptions(g);
+    cout << "travelTo Riften dari Whiterun: " << (travelTo(g, "Riften") ? "berhasil" : "gagal") << endl;
 
-    x = searchLoc(g.root, "The Winking Skeever");     // anak terakhir kota kelima
-    if (x != NULL) cout << "Ketemu: " << x->nama << " (induk: " << x->parent->nama << ")" << endl;
+    travelTo(g, "The Bannered Mare");
+    cout << endl << "Lokasi: " << pathLoc(g.current)
+         << " | bisa racik: " << (canBrewHere(g) ? "ya" : "tidak") << endl;
+    showCurrentOptions(g);                               // tempat tidak punya anak
+    goBack(g);
 
-    x = searchLoc(g.root, "Dragonsreach");
-    cout << "Cari Dragonsreach: " << (x == NULL ? "tidak ada" : "ada") << endl;
-    cout << "Posisi awal: " << g.current->nama << endl;
+    travelTo(g, "Arcadia's Cauldron");
+    cout << "Lokasi: " << pathLoc(g.current)
+         << " | bisa racik: " << (canBrewHere(g) ? "ya" : "tidak") << endl;
 
+    goBack(g);
+    goBack(g);
+    cout << "Setelah dua kali goBack: " << g.current->nama << endl;
+    cout << "goBack dari root: " << (goBack(g) ? "berhasil" : "gagal") << endl;
+
+    cout << endl << "----- ALCHEMY LAB DI SKYRIM -----" << endl;
+    int total = findAllAlchemyLabs(g.root, 1);
+    cout << "Total: " << total << " lokasi" << endl;
 
     return 0;
 }
