@@ -102,7 +102,7 @@ bool usePotion(Game& g, int idPotion);
 
 // ===== Inisialisasi =====
 void initGame(Game& g);
-int bacaAngka();
+
 
 
 #endif

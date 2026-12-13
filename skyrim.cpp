@@ -1,4 +1,5 @@
 #include <iostream>
+#include <limits>
 #include "skyrim.h"
 
 using namespace std;
@@ -507,10 +508,35 @@ int findAllAlchemyLabs(adrLocNode node, int mulai) {
     for (adrLocNode c = node->firstChild; c != NULL; c = c->nextSibling) {
         jumlah += findAllAlchemyLabs(c, mulai + jumlah);
     }
-    
+
     return jumlah;
 }
 
 bool canBrewHere(const Game& g) {
     return g.current != NULL && g.current->hasAlchemyLab;
 }
+// =================================================================================================
+
+
+// =================== Inisialisasi Game ====================
+bool usePotion(Game& g, int idPotion) {
+    adrPotion potion = findPotion(g.potions, idPotion);
+    if (potion == NULL) {
+        cout << "Potion dengan id " << idPotion << " tidak ditemukan." << endl;
+        return false;
+    }
+    string nama = potion->nama;
+    deletePotion(g.potions, idPotion);
+    cout << "Kamu memakai potion #" << idPotion << " (" << nama << ")." << endl;
+    cout << "Potion dihapus dari daftar." << endl;
+    return true;
+}
+
+void initGame(Game& g) {
+    g.potions = NULL;
+    g.nextPotionId = 1;
+    g.brewDone = false;
+    initIngredients(g);
+    initWorld(g);
+}
+// =================================================================================================
