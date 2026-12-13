@@ -107,4 +107,4 @@ Bahan  : 6 jenis | Potion : 0
 
 ## Sumber Data
 
-Data bahan, efek, lokasi, dan mekanik peracikan diambil dari [UESP Skyrim](https://en.uesp.net/wiki/Skyrim:Skyrim) dan [Skyrim Wiki] (https://skyrim.fandom.com/wiki/Skyrim_Wiki).
+Data bahan, efek, lokasi, dan mekanik peracikan diambil dari [UESP Skyrim](https://en.uesp.net/wiki/Skyrim:Skyrim) dan [Skyrim Wiki](https://skyrim.fandom.com/wiki/Skyrim_Wiki).
