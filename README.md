@@ -1,4 +1,4 @@
-# Skyrim: Alchemy Lab Expedition
+# Skyrim: Navigasi & Alchemy
 
 Aplikasi console berbasis C++ yang mereplikasi dua mekanik dari _The Elder Scrolls V: Skyrim_: **navigasi lokasi** dan **peracikan potion (Alchemy)**. Dibuat untuk Tugas Besar Struktur Data, Semester Ganjil 2026/2027.
 
